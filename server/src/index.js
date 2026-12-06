@@ -14,7 +14,7 @@ import { seedIfEmpty } from './seed.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function main() {
-  await mongoose.connect(config.mongoUrl);
+  await mongoose.connect(config.mongoUrl, { dbName: config.mongoDbName });
   const redis = new Redis(config.redisUrl, { maxRetriesPerRequest: 3 });
   redis.on('error', (err) => console.error('Redis error:', err.message));
   await redis.ping();
