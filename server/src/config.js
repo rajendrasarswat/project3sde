@@ -15,6 +15,8 @@ export const config = {
   isTest,
   port: Number(process.env.PORT) || 4000,
   mongoUrl: required('MONGO_URL', isTest ? 'mongodb://127.0.0.1:27017/seatlock_test' : 'mongodb://127.0.0.1:27017/seatlock'),
+  // Database name, so one Atlas cluster (one connection string) can serve several apps.
+  mongoDbName: process.env.MONGO_DB_NAME || undefined,
   redisUrl: required('REDIS_URL', 'redis://127.0.0.1:6379'),
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   // Every Redis key and the Socket.io channel are namespaced, so several apps can share one Redis.
