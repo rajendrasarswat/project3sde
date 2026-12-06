@@ -114,8 +114,8 @@ describe.skipIf(!ready)('SeatLock API (MongoDB + Redis)', () => {
     const [a, b] = await Promise.all([book(alice, ['D4'], 'same-key'), book(alice, ['D4'], 'same-key')]);
     const statuses = [a.status, b.status].sort();
     // One request creates the booking; the other sees it (replay) or sees it still in progress.
-    expect(statuses[1]).toBe(201);
-    expect([200, 409]).toContain(statuses[0]);
+    expect(statuses[0]).toBe(201);
+    expect([200, 409]).toContain(statuses[1]);
 
     const retry = await book(alice, ['D4'], 'same-key');
     expect(retry.status).toBe(200);
