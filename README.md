@@ -4,7 +4,7 @@ A BookMyShow-style booking app built around one hard problem: **when hundreds of
 
 **Stack:** MongoDB · Express 5 · React 19 · Node.js · Redis (Lua scripts) · Socket.io · Tailwind CSS · Vitest · Docker · GitHub Actions
 
-**Live demo:** _add your Render URL here_ (open the same show in two browsers to watch seats lock in real time)
+**Live demo:** https://seatlock-0kwd.onrender.com (free tier: the first request after ~15 idle minutes takes about 50 s while the server wakes up) (open the same show in two browsers to watch seats lock in real time)
 
 ## Features
 
